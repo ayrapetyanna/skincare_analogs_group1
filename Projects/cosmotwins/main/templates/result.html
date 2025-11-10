@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Cosmotwin — Результат</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Arial", sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        header {
+            width: 100%;
+            background-color: #fdd2e8;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            box-sizing: border-box;
+        }
+
+        header h1 {
+            color: #ff60ba;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .main {
+            max-width: 700px;
+            margin: 100px auto;
+            background-color: #fdd2e8;
+            border-radius: 20px;
+            padding: 40px 50px;
+            text-align: left;
+        }
+
+        h2, h3 {
+            color: #ff60ba;
+        }
+
+        p {
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background-color: #ff60ba;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 15px;
+            padding: 12px 25px;
+            margin-top: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background-color: #ff7cc9;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Cosmotwin</h1>
+    </header>
+
+    <div class="main">
+        {% if product %}
+            <h2>Результаты поиска</h2>
+            <p><strong>Заграничный продукт:</strong> {{ product.foreign_product }}</p>
+            <p><strong>Отечественный аналог:</strong> {{ product.domestic_analog }}</p>
+            <p><strong>Тип продукта:</strong> {{ product.product_type }}</p>
+            {% if product.properties %}
+                <p><strong>Свойства:</strong> {{ product.properties }}</p>
+            {% endif %}
+            {% if product.similar_components %}
+                <p><strong>Схожие компоненты:</strong> {{ product.similar_components }}</p>
+            {% endif %}
+        {% elif error %}
+            <h2 style="color:red;">{{ error }}</h2>
+        {% endif %}
+
+        {% if product %}
+    <a href="{% url 'add_to_favorites' product.id %}" class="back-btn">Добавить в избранное</a>
+{% endif %}
+<a href="{% url 'analogs' %}" class="back-btn">Вернуться к поиску</a>
+
+
+
